@@ -1,0 +1,162 @@
+---
+title: "DAGs review"
+
+format:
+  revealjs:
+    slide-level: 2
+    incremental: true
+    slide-number: true
+    controls: true
+    autoScale: true
+    minScale: 0.6
+    maxScale: 1.0
+    center: false
+    margin: 0.05
+    css: styles.css
+
+    html-math-method:
+      method: mathjax
+      url: https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+    mathjax:
+      macros:
+        independent: "\\perp\\!\\!\\perp"
+---
+
+
+```{r setup, echo=FALSE}
+library(tidyverse)
+library(pander)
+```
+
+
+## Agenda
+
+- Review
+  - Dual interpretations of DAGs: NPSEMs and statistical models
+  - d-separation and its use for identifying risk of bias in conditional associations (i.e., open non-causal paths)
+  - backdoor paths
+- Identifying causal effects with the backdoor theorem
+- Introducing Unit 2: Generalized linear models
+
+## NPSEMs and statistical models
+
+A DAG can represent (at least two things):
+
+- An NPSEM
+- A statistical model (Bayesian network)
+
+
+![](images/DAG5.png){height="32%"}
+
+## NPSEMs and statistical models
+
+![](images/DAG5.png){height="32%"}
+
+$$\begin{align}
+        L & = f_L (U_L) \nonumber \\
+        A & = f_A (U_A) \nonumber \\
+        Y & = f_Y (A,L,U_Y) 
+\end{align}$$
+
+$P(L=l, A=a, Y=y) = P(Y=y \mid A=a, L=l) P(A=a)P(L=l)$
+
+## NPSEMs and statistical models
+
+Key result:
+
+- Consider a DAG $\mathcal{G}$ representing an NPSEM. Consider the statistical model represented by that DAG, $\mathcal{M}_{\mathcal{G}}$.
+
+- **If** $V$ follows an NPSEM-IE then **then** $P$ of $V$ is in  $\mathcal{M}_{\mathcal{G}}$.
+- **If** $P$ of $V$ is in  $\mathcal{M}_{\mathcal{G}}$ **then**
+  - **If** $X \perp Y \mid Z$ in $\mathcal{G}$ **then** $X \perp Y \mid Z$ in $P$
+  
+- **Plain language takehome**: If we have an NPSEM that includes all common causes, then conditional independence can be "read" from the DAG via d-separation rules. 
+
+## d-separation
+
+Kernels of a path
+
+- Chain: $A\rightarrow B \rightarrow C$
+- Fork: $A\leftarrow B \rightarrow C$
+- Collider: $A\rightarrow B \leftarrow C$
+
+## d-separation
+
+Algorithm for determining whether $X$ is **d-separated** from $Y$ conditional on (a set of nodes) $Z$ along a path (i.e., the path is **closed**):
+
+- **Step 1**: Initialize with node $X$, the first node on the path. Go to step $k=2$. 
+- **Step k**: Consider the k$^{th}$ node on the path from $X$ to $Y$.
+   - *If it is a collider*: is it or any of it's effects in $Z$? If no then stop - the path is closed. If yes, then go to step $k+1$.
+   - *If it is a fork or a chain*: is it in $Z$? If yes then stop - the path is closed. If no, then go to step $k+1$.
+   - *If it is $Y$*: stop - the path is open.
+- Hint: Think channels (paths) and gates (intermediate nodes). If all gates are open, water (association) can flow.
+
+   
+## d-separation
+
+Algorithm for determining whether $X$ is **d-separated** from $Y$ conditional on (a set of nodes) $Z$ (i.e., ALL paths are **closed**):
+
+- **Step 1**: Enumerate all paths from $X$ to $Y$. 
+- **Step 2**: Evaluate whether each path is open or closed conditional on $Z$. 
+  - If any path is open, then the $X$ is **NOT d-separated** from $Y$ given $Z$.
+  - If all paths are closed, $X$ is **d-separated** from $Y$ given $Z$.
+
+## Causal and non-causal conditional associations
+
+Consider exposure $A$, outcome $Y$, and covariates $L$.
+
+- **Causal paths**: Directed paths (only chains) between $A$ and $Y$
+- **Non-causal paths**: all other paths.
+
+## Causal and non-causal conditional associations 
+
+Algorithm for determining whether the association between $A$ and $Y$ given $L$ must be causal.
+
+- **Step 1:** enumerate all paths between $A$ and $Y$
+- **Step 2:** evaluate whether each path is causal or non-causal
+- **Step 3:** determine whether each non-causal path is closed conditional on $L$
+- **Step 4:** if all non-causal paths are closed then any association between $A$ and $Y$ given $L$ must be causal.
+- Hint: draw the DAG "under the sharp null" (no effects of $A$ on $Y$, i.e., remove all causal paths).
+
+## Revisiting examples
+
+Does the absence of association between hormone replacement therapy (HRT) and endometrial cancer detection after adjusting for uterine bleeding reflect the absence of a causal effect of HRT on endometrial cancer?
+
+- HRT causes uterine bleeding
+- Endometrial cancer causes uterine bleeding
+- **Why does controlling for uterine bleeding induce bias?**
+
+
+## New examples
+
+ - Slippery lawns, rain and sprinklers
+ - Case control studies and innappropriate control selection (Estrogen, Hip fractures, MI)
+ - Volunteer bias (Smoking, CVD, selection, family hx, lifestyle, CVD awareness)
+ 
+ 
+
+## New example
+
+Does the association between SSRI use and lung cancer after adjusting for coronary artery disease history reflect a causal effect of SSRI on lung cancer?
+
+- Depression causes SSRI use and coronary artery disease
+- Smoking causes coronary artery disease and lung cancer
+- **Why does controlling for coronary artery disease induce bias?**
+
+
+## Using DAGs to infer causation
+
+The backdoor theorem:
+
+- Consider a DAG representing an NPSEM-IE.
+- Divide the nodes in the DAG into treatment $A$, outcome $Y$, covariates $L$ and the remaining variables (possibly unmeasured).
+- Suppose there are no paths from $A$ into $L$.
+- Suppose $L$ blocks all backdoor paths from $A$ to $Y$.
+- Suppose positivity holds.
+- Then, 
+$$\begin{align*}
+ P ( Y^a = y, L = l) = P (Y = y \mid A=a, L=l) P(L = l)   
+\end{align*}$$
+
+
