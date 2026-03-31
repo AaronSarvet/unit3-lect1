@@ -9,7 +9,7 @@
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.8.27">
 
-  <title>DAGs review</title>
+  <title>Introduction to survival analysis</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -127,7 +127,7 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">DAGs review</h1>
+  <h1 class="title">Introduction to survival analysis</h1>
 
 <div class="quarto-title-authors">
 </div>
@@ -136,140 +136,178 @@
 <section id="agenda" class="slide level2">
 <h2>Agenda</h2>
 <ul>
+<li class="fragment">Follow-up on the MAP</li>
+<li class="fragment">Roadmap to the last third of the semester</li>
 <li class="fragment">Review
 <ul>
-<li class="fragment">Dual interpretations of DAGs: NPSEMs and statistical models</li>
-<li class="fragment">d-separation and its use for identifying risk of bias in conditional associations (i.e., open non-causal paths)</li>
-<li class="fragment">backdoor paths</li>
+<li class="fragment">Splines</li>
+<li class="fragment">GLMs and causal inference</li>
 </ul></li>
-<li class="fragment">Identifying causal effects with the backdoor theorem</li>
-<li class="fragment">Introducing Unit 2: Generalized linear models</li>
+<li class="fragment">Introduction to Survival</li>
 </ul>
 </section>
-<section id="npsems-and-statistical-models" class="slide level2">
-<h2>NPSEMs and statistical models</h2>
-<p>A DAG can represent (at least two things):</p>
+<section id="map-follow-up" class="slide level2">
+<h2>MAP Follow-up</h2>
 <ul>
-<li class="fragment">An NPSEM</li>
-<li class="fragment">A statistical model (Bayesian network)</li>
+<li class="fragment">Thank you all for you participation!</li>
 </ul>
-<p><img data-src="images/DAG5.png" style="height:32.0%"></p>
 </section>
-<section id="npsems-and-statistical-models-1" class="slide level2">
-<h2>NPSEMs and statistical models</h2>
-<p><img data-src="images/DAG5.png" style="height:32.0%"></p>
-<p><span class="math display">\[\begin{align}
-        L &amp; = f_L (U_L) \nonumber \\
-        A &amp; = f_A (U_A) \nonumber \\
-        Y &amp; = f_Y (A,L,U_Y)
-\end{align}\]</span></p>
-<p><span class="math inline">\(P(L=l, A=a, Y=y) = P(Y=y \mid A=a, L=l) P(A=a)P(L=l)\)</span></p>
+<section id="overall-roadmap" class="slide level2">
+<h2>Overall roadmap</h2>
+<p>12 classes left!</p>
+<div class="fade">
+<ul>
+<li class="fragment">3 lectures on fundamentals and simulations</li>
+<li class="fragment">8 lectures on causal foundations</li>
+<li class="fragment">3 lectures on GLMs (splines)</li>
+</ul>
+</div>
+<ul>
+<li class="fragment">6 lectures on survival analysis</li>
+<li class="fragment">4 lectures on statistical learning</li>
+<li class="fragment">2 days for in-class presentations</li>
+</ul>
 </section>
-<section id="npsems-and-statistical-models-2" class="slide level2">
-<h2>NPSEMs and statistical models</h2>
-<p>Key result:</p>
+<section id="overall-roadmap-1" class="slide level2">
+<h2>Overall roadmap</h2>
 <ul>
-<li class="fragment"><p>Consider a DAG <span class="math inline">\(\mathcal{G}\)</span> representing an NPSEM. Consider the statistical model represented by that DAG, <span class="math inline">\(\mathcal{M}_{\mathcal{G}}\)</span>.</p></li>
-<li class="fragment"><p><strong>If</strong> <span class="math inline">\(V\)</span> follows an NPSEM-IE then <strong>then</strong> <span class="math inline">\(P\)</span> of <span class="math inline">\(V\)</span> is in <span class="math inline">\(\mathcal{M}_{\mathcal{G}}\)</span>.</p></li>
-<li class="fragment"><p><strong>If</strong> <span class="math inline">\(P\)</span> of <span class="math inline">\(V\)</span> is in <span class="math inline">\(\mathcal{M}_{\mathcal{G}}\)</span> <strong>then</strong></p>
+<li class="fragment">1 (or 2 smaller) homeworks</li>
+<li class="fragment">group (final) project (discuss next class)</li>
+</ul>
+</section>
+<section id="roadmap" class="slide level2">
+<h2>Roadmap</h2>
+<p>Roadmap for survival</p>
 <ul>
-<li class="fragment"><strong>If</strong> <span class="math inline">\(X \perp Y \mid Z\)</span> in <span class="math inline">\(\mathcal{G}\)</span> <strong>then</strong> <span class="math inline">\(X \perp Y \mid Z\)</span> in <span class="math inline">\(P\)</span></li>
+<li class="fragment"><strong>Part 1:</strong> Introduction and background
+<ul>
+<li class="fragment">Introduction to survival (time-to-event) data and censoring</li>
+<li class="fragment">Basic definitions of survival distribution and hazard function</li>
+<li class="fragment">Parametric survival distributions</li>
 </ul></li>
-<li class="fragment"><p><strong>Plain language takehome</strong>: If we have an NPSEM that includes all common causes, then conditional independence can be “read” from the DAG via d-separation rules.</p></li>
-</ul>
-</section>
-<section id="d-separation" class="slide level2">
-<h2>d-separation</h2>
-<p>Kernels of a path</p>
+<li class="fragment"><strong>Part 2:</strong> Nonparametric estimation
 <ul>
-<li class="fragment">Chain: <span class="math inline">\(A\rightarrow B \rightarrow C\)</span></li>
-<li class="fragment">Fork: <span class="math inline">\(A\leftarrow B \rightarrow C\)</span></li>
-<li class="fragment">Collider: <span class="math inline">\(A\rightarrow B \leftarrow C\)</span></li>
-</ul>
-</section>
-<section id="d-separation-1" class="slide level2">
-<h2>d-separation</h2>
-<p>Algorithm for determining whether <span class="math inline">\(X\)</span> is <strong>d-separated</strong> from <span class="math inline">\(Y\)</span> conditional on (a set of nodes) <span class="math inline">\(Z\)</span> along a path (i.e., the path is <strong>closed</strong>):</p>
-<ul>
-<li class="fragment"><strong>Step 1</strong>: Initialize with node <span class="math inline">\(X\)</span>, the first node on the path. Go to step <span class="math inline">\(k=2\)</span>.</li>
-<li class="fragment"><strong>Step k</strong>: Consider the k<span class="math inline">\(^{th}\)</span> node on the path from <span class="math inline">\(X\)</span> to <span class="math inline">\(Y\)</span>.
-<ul>
-<li class="fragment"><em>If it is a collider</em>: is it or any of it’s effects in <span class="math inline">\(Z\)</span>? If no then stop - the path is closed. If yes, then go to step <span class="math inline">\(k+1\)</span>.</li>
-<li class="fragment"><em>If it is a fork or a chain</em>: is it in <span class="math inline">\(Z\)</span>? If yes then stop - the path is closed. If no, then go to step <span class="math inline">\(k+1\)</span>.</li>
-<li class="fragment"><em>If it is <span class="math inline">\(Y\)</span></em>: stop - the path is open.</li>
-</ul></li>
-<li class="fragment">Hint: Think channels (paths) and gates (intermediate nodes). If all gates are open, water (association) can flow.</li>
-</ul>
-</section>
-<section id="d-separation-2" class="slide level2">
-<h2>d-separation</h2>
-<p>Algorithm for determining whether <span class="math inline">\(X\)</span> is <strong>d-separated</strong> from <span class="math inline">\(Y\)</span> conditional on (a set of nodes) <span class="math inline">\(Z\)</span> (i.e., ALL paths are <strong>closed</strong>):</p>
-<ul>
-<li class="fragment"><strong>Step 1</strong>: Enumerate all paths from <span class="math inline">\(X\)</span> to <span class="math inline">\(Y\)</span>.</li>
-<li class="fragment"><strong>Step 2</strong>: Evaluate whether each path is open or closed conditional on <span class="math inline">\(Z\)</span>.
-<ul>
-<li class="fragment">If any path is open, then the <span class="math inline">\(X\)</span> is <strong>NOT d-separated</strong> from <span class="math inline">\(Y\)</span> given <span class="math inline">\(Z\)</span>.</li>
-<li class="fragment">If all paths are closed, <span class="math inline">\(X\)</span> is <strong>d-separated</strong> from <span class="math inline">\(Y\)</span> given <span class="math inline">\(Z\)</span>.</li>
+<li class="fragment">The Kaplan–Meier estimator</li>
+<li class="fragment">The cumulative hazard estimator</li>
+<li class="fragment">(Weighted) log-rank tests</li>
 </ul></li>
 </ul>
 </section>
-<section id="causal-and-non-causal-conditional-associations" class="slide level2">
-<h2>Causal and non-causal conditional associations</h2>
-<p>Consider exposure <span class="math inline">\(A\)</span>, outcome <span class="math inline">\(Y\)</span>, and covariates <span class="math inline">\(L\)</span>.</p>
+<section id="agenda-1" class="slide level2">
+<h2>Agenda</h2>
 <ul>
-<li class="fragment"><strong>Causal paths</strong>: Directed paths (only chains) between <span class="math inline">\(A\)</span> and <span class="math inline">\(Y\)</span></li>
-<li class="fragment"><strong>Non-causal paths</strong>: all other paths.</li>
+<li class="fragment"><strong>Part 3:</strong> The Cox proportional hazards model</li>
+<li class="fragment"><strong>Part 4:</strong> Causal survival analysis
+<ul>
+<li class="fragment">Applying causal to censoring</li>
+<li class="fragment">Causal inference with survival outcomes</li>
+</ul></li>
 </ul>
 </section>
-<section id="causal-and-non-causal-conditional-associations-1" class="slide level2">
-<h2>Causal and non-causal conditional associations</h2>
-<p>Algorithm for determining whether the association between <span class="math inline">\(A\)</span> and <span class="math inline">\(Y\)</span> given <span class="math inline">\(L\)</span> must be causal.</p>
+<section id="splines-review" class="slide level2 smaller">
+<h2>Splines Review</h2>
 <ul>
-<li class="fragment"><strong>Step 1:</strong> enumerate all paths between <span class="math inline">\(A\)</span> and <span class="math inline">\(Y\)</span></li>
-<li class="fragment"><strong>Step 2:</strong> evaluate whether each path is causal or non-causal</li>
-<li class="fragment"><strong>Step 3:</strong> determine whether each non-causal path is closed conditional on <span class="math inline">\(L\)</span></li>
-<li class="fragment"><strong>Step 4:</strong> if all non-causal paths are closed then any association between <span class="math inline">\(A\)</span> and <span class="math inline">\(Y\)</span> given <span class="math inline">\(L\)</span> must be causal.</li>
-<li class="fragment">Hint: draw the DAG “under the sharp null” (no effects of <span class="math inline">\(A\)</span> on <span class="math inline">\(Y\)</span>, i.e., remove all causal paths).</li>
+<li class="fragment">A popular and easy-to-implement method for estimating / predicting outcome means conditional on (some) continuous covariates
+<ul>
+<li class="fragment">generalizes regular polynomials to piece-wise polynomials with “smoothness” restrictions</li>
+</ul></li>
+<li class="fragment">splines are important in order to relax modelling assumptions
+<ul>
+<li class="fragment">we need flexible models to possibly capture a complex relationship between continuous covariates and conditional means</li>
+<li class="fragment">segmenting allows relationships to change across range of predictor</li>
+<li class="fragment">smoothness assumptions allow reasonable transitions between segments</li>
+<li class="fragment">model selection is still a challenge (number and placement of knots, degrees, smoothness)</li>
+</ul></li>
+<li class="fragment">most popular: natural cubic splines</li>
+<li class="fragment">Example: using natural cubic splines to estimate the g-formula</li>
 </ul>
 </section>
-<section id="revisiting-examples" class="slide level2">
-<h2>Revisiting examples</h2>
-<p>Does the absence of association between hormone replacement therapy (HRT) and endometrial cancer detection after adjusting for uterine bleeding reflect the absence of a causal effect of HRT on endometrial cancer?</p>
+<section id="introduction-to-survival-analysis" class="slide level2">
+<h2>Introduction to survival analysis</h2>
+<p>Goals for today</p>
 <ul>
-<li class="fragment">HRT causes uterine bleeding</li>
-<li class="fragment">Endometrial cancer causes uterine bleeding</li>
-<li class="fragment"><strong>Why does controlling for uterine bleeding induce bias?</strong></li>
+<li class="fragment">Understand what is survival analysis and why it is important</li>
+<li class="fragment">Introduce basic statistical objects in survival analysis (estimands first)</li>
+<li class="fragment">Introduce the basic structures of survival <strong>data</strong></li>
 </ul>
 </section>
-<section id="new-examples" class="slide level2">
-<h2>New examples</h2>
+<section id="introduction-to-survival-analysis-1" class="slide level2">
+<h2>Introduction to survival analysis</h2>
+<p>Basic survival random variables:</p>
 <ul>
-<li class="fragment">Slippery lawns, rain and sprinklers</li>
-<li class="fragment">Case control studies and innappropriate control selection (Estrogen, Hip fractures, MI)</li>
-<li class="fragment">Volunteer bias (Smoking, CVD, selection, family hx, lifestyle, CVD awareness)</li>
+<li class="fragment"><span class="math inline">\(Y_t\)</span>: indicator of event having occurred by some time <span class="math inline">\(t\)</span></li>
+<li class="fragment"><span class="math inline">\(\{Y_t : t\in[0,\infty]\}\)</span>: event <em>process</em></li>
+<li class="fragment"><span class="math inline">\(T\)</span>: failure time, minimum time <span class="math inline">\(t\)</span> such that <span class="math inline">\(Y_t=1\)</span></li>
 </ul>
 </section>
-<section id="new-example" class="slide level2">
-<h2>New example</h2>
-<p>Does the association between SSRI use and lung cancer after adjusting for coronary artery disease history reflect a causal effect of SSRI on lung cancer?</p>
+<section id="introduction-to-survival-analysis-2" class="slide level2">
+<h2>Introduction to survival analysis</h2>
+<p>What do we need to define a survival process / failure time?</p>
 <ul>
-<li class="fragment">Depression causes SSRI use and coronary artery disease</li>
-<li class="fragment">Smoking causes coronary artery disease and lung cancer</li>
-<li class="fragment"><strong>Why does controlling for coronary artery disease induce bias?</strong></li>
+<li class="fragment">A definition of a “time 0” or “baseline”</li>
+<li class="fragment">an event that can only occur once (possible by definition)</li>
+<li class="fragment">a population free of an event at “time 0”</li>
 </ul>
 </section>
-<section id="using-dags-to-infer-causation" class="slide level2">
-<h2>Using DAGs to infer causation</h2>
-<p>The backdoor theorem:</p>
+<section id="introduction-to-survival-analysis-3" class="slide level2">
+<h2>Introduction to survival analysis</h2>
+<p>Examples:</p>
 <ul>
-<li class="fragment">Consider a DAG representing an NPSEM-IE.</li>
-<li class="fragment">Divide the nodes in the DAG into treatment <span class="math inline">\(A\)</span>, outcome <span class="math inline">\(Y\)</span>, covariates <span class="math inline">\(L\)</span> and the remaining variables (possibly unmeasured).</li>
-<li class="fragment">Suppose there are no paths from <span class="math inline">\(A\)</span> into <span class="math inline">\(L\)</span>.</li>
-<li class="fragment">Suppose <span class="math inline">\(L\)</span> blocks all backdoor paths from <span class="math inline">\(A\)</span> to <span class="math inline">\(Y\)</span>.</li>
-<li class="fragment">Suppose positivity holds.</li>
-<li class="fragment">Then, <span class="math display">\[\begin{align*}
-P ( Y^a = y, L = l) = P (Y = y \mid A=a, L=l) P(L = l)   
-\end{align*}\]</span></li>
+<li class="fragment">Time to death from a chronic disease</li>
+<li class="fragment">Time to progression of a disease</li>
+<li class="fragment">Time to onset (or relapse) of a disease</li>
+<li class="fragment">Length of stay in a hospital or a nursing home</li>
+</ul>
+</section>
+<section id="introduction-to-survival-analysis-4" class="slide level2">
+<h2>Introduction to survival analysis</h2>
+<p>Objects of survival analysis and simple relations (assuming <span class="math inline">\(F(t)\)</span> is differentiable)</p>
+<ul>
+<li class="fragment"><strong>Cumulative incidence</strong>: <span class="math inline">\(P(Y_t=1)\)</span></li>
+<li class="fragment"><strong>Survival probability</strong>: <span class="math inline">\(P(Y_t=0)\)</span>
+<ul>
+<li class="fragment"><span class="math inline">\(P(Y_t=0)= 1 - P(Y_t=1)\)</span></li>
+</ul></li>
+<li class="fragment"><strong>Survival function</strong>: <span class="math inline">\(S(t) := P(T&gt;t)\)</span>
+<ul>
+<li class="fragment"><span class="math inline">\(S(t)= P(Y_t=0)\)</span></li>
+</ul></li>
+<li class="fragment"><strong>Cumulative distribution function</strong>: <span class="math inline">\(F(t) := P(T\leq t)\)</span>
+<ul>
+<li class="fragment"><span class="math inline">\(F(t) = 1-S(t) = P(Y_t=1)\)</span></li>
+</ul></li>
+</ul>
+</section>
+<section id="introduction-to-survival-analysis-5" class="slide level2">
+<h2>Introduction to survival analysis</h2>
+<ul>
+<li class="fragment"><strong>Density function</strong>: <span class="math inline">\(f(t):= \lim\limits_{\Delta t \to 0}\frac{1}{\Delta t}P(t\leq T &lt;t+\Delta t)\)</span>
+<ul>
+<li class="fragment"><span class="math inline">\(f(t) = \frac{d}{dt}F(t)\)</span></li>
+</ul></li>
+<li class="fragment"><strong>Hazard function</strong>: <span class="math inline">\(\lambda(t) := \lim\limits_{\Delta t \to 0}\frac{1}{\Delta t}P(t\leq T &lt;t+\Delta t \mid T\geq t)\)</span>
+<ul>
+<li class="fragment"><span class="math inline">\(\lambda(t) = \frac{f(t)}{S(t)} = -\frac{d}{dt}log[S(t)]\)</span></li>
+</ul></li>
+<li class="fragment"><strong>Cumulative hazard function</strong>: <span class="math inline">\(\Lambda(t) := \int_0^t \lambda(u)du\)</span>
+<ul>
+<li class="fragment"><span class="math inline">\(\Lambda(t) = -log[S(t)]\)</span></li>
+<li class="fragment"><span class="math inline">\(S(t) = exp[-\Lambda(t)]\)</span></li>
+</ul></li>
+</ul>
+</section>
+<section id="why-all-of-the-different-exotic-objects-in-survival-analyses" class="slide level2">
+<h2>Why all of the different (exotic) objects in survival analyses?</h2>
+<ul>
+<li class="fragment">Different objects and their relations motivate different estimators of the same object, e.g., survival
+<ul>
+<li class="fragment">estimating the hazards: Kaplan-Meier estimator</li>
+<li class="fragment">estimating the cumulative hazards: Nelson–Aalen estimator</li>
+</ul></li>
+<li class="fragment">Different objects are of interest in their own right
+<ul>
+<li class="fragment">hazard ratios: the Cox model</li>
+</ul></li>
 </ul>
 
 
@@ -494,44 +532,6 @@ P ( Y^a = y, L = l) = P (Y = y \mid A=a, L=l) P(L = l)
         ]
       });
     </script>
-    
-    <script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
-    </script>
-
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
