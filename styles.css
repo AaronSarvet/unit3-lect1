@@ -3,10 +3,7 @@
   height: 70vh;
   border: 0;
 }
-.reveal .fade {
-  color: #000;
-  opacity: 0.4;
-}
+
 .callout.definition {
   border-left: 6px solid #2c7be5;
   background: #eef5ff;

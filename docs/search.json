@@ -1,100 +1,93 @@
 [
   {
-    "objectID": "unit4-lect1.html#agenda",
-    "href": "unit4-lect1.html#agenda",
-    "title": "Introduction to survival analysis",
+    "objectID": "unit2-lect1.html#agenda",
+    "href": "unit2-lect1.html#agenda",
+    "title": "DAGs review",
     "section": "Agenda",
-    "text": "Agenda\n\nFollow-up on the MAP\nRoadmap to the last third of the semester\nReview\n\nSplines\nGLMs and causal inference\n\nIntroduction to Survival"
+    "text": "Agenda\n\nReview\n\nDual interpretations of DAGs: NPSEMs and statistical models\nd-separation and its use for identifying risk of bias in conditional associations (i.e., open non-causal paths)\nbackdoor paths\n\nIdentifying causal effects with the backdoor theorem\nIntroducing Unit 2: Generalized linear models"
   },
   {
-    "objectID": "unit4-lect1.html#map-follow-up",
-    "href": "unit4-lect1.html#map-follow-up",
-    "title": "Introduction to survival analysis",
-    "section": "MAP Follow-up",
-    "text": "MAP Follow-up\n\nThank you all for you participation!"
+    "objectID": "unit2-lect1.html#npsems-and-statistical-models",
+    "href": "unit2-lect1.html#npsems-and-statistical-models",
+    "title": "DAGs review",
+    "section": "NPSEMs and statistical models",
+    "text": "NPSEMs and statistical models\nA DAG can represent (at least two things):\n\nAn NPSEM\nA statistical model (Bayesian network)"
   },
   {
-    "objectID": "unit4-lect1.html#overall-roadmap",
-    "href": "unit4-lect1.html#overall-roadmap",
-    "title": "Introduction to survival analysis",
-    "section": "Overall roadmap",
-    "text": "Overall roadmap\n12 classes left!\n\n\n3 lectures on fundamentals and simulations\n8 lectures on causal foundations\n3 lectures on GLMs (splines)\n\n\n\n6 lectures on survival analysis\n4 lectures on statistical learning\n2 days for in-class presentations"
+    "objectID": "unit2-lect1.html#npsems-and-statistical-models-1",
+    "href": "unit2-lect1.html#npsems-and-statistical-models-1",
+    "title": "DAGs review",
+    "section": "NPSEMs and statistical models",
+    "text": "NPSEMs and statistical models\n\n\\[\\begin{align}\n        L & = f_L (U_L) \\nonumber \\\\\n        A & = f_A (U_A) \\nonumber \\\\\n        Y & = f_Y (A,L,U_Y)\n\\end{align}\\]\n\\(P(L=l, A=a, Y=y) = P(Y=y \\mid A=a, L=l) P(A=a)P(L=l)\\)"
   },
   {
-    "objectID": "unit4-lect1.html#overall-roadmap-1",
-    "href": "unit4-lect1.html#overall-roadmap-1",
-    "title": "Introduction to survival analysis",
-    "section": "Overall roadmap",
-    "text": "Overall roadmap\n\n1 (or 2 smaller) homeworks\ngroup (final) project (discuss next class)"
+    "objectID": "unit2-lect1.html#npsems-and-statistical-models-2",
+    "href": "unit2-lect1.html#npsems-and-statistical-models-2",
+    "title": "DAGs review",
+    "section": "NPSEMs and statistical models",
+    "text": "NPSEMs and statistical models\nKey result:\n\nConsider a DAG \\(\\mathcal{G}\\) representing an NPSEM. Consider the statistical model represented by that DAG, \\(\\mathcal{M}_{\\mathcal{G}}\\).\nIf \\(V\\) follows an NPSEM-IE then then \\(P\\) of \\(V\\) is in \\(\\mathcal{M}_{\\mathcal{G}}\\).\nIf \\(P\\) of \\(V\\) is in \\(\\mathcal{M}_{\\mathcal{G}}\\) then\n\nIf \\(X \\perp Y \\mid Z\\) in \\(\\mathcal{G}\\) then \\(X \\perp Y \\mid Z\\) in \\(P\\)\n\nPlain language takehome: If we have an NPSEM that includes all common causes, then conditional independence can be “read” from the DAG via d-separation rules."
   },
   {
-    "objectID": "unit4-lect1.html#roadmap",
-    "href": "unit4-lect1.html#roadmap",
-    "title": "Introduction to survival analysis",
-    "section": "Roadmap",
-    "text": "Roadmap\nRoadmap for survival\n\nPart 1: Introduction and background\n\nIntroduction to survival (time-to-event) data and censoring\nBasic definitions of survival distribution and hazard function\nParametric survival distributions\n\nPart 2: Nonparametric estimation\n\nThe Kaplan–Meier estimator\nThe cumulative hazard estimator\n(Weighted) log-rank tests"
+    "objectID": "unit2-lect1.html#d-separation",
+    "href": "unit2-lect1.html#d-separation",
+    "title": "DAGs review",
+    "section": "d-separation",
+    "text": "d-separation\nKernels of a path\n\nChain: \\(A\\rightarrow B \\rightarrow C\\)\nFork: \\(A\\leftarrow B \\rightarrow C\\)\nCollider: \\(A\\rightarrow B \\leftarrow C\\)"
   },
   {
-    "objectID": "unit4-lect1.html#agenda-1",
-    "href": "unit4-lect1.html#agenda-1",
-    "title": "Introduction to survival analysis",
-    "section": "Agenda",
-    "text": "Agenda\n\nPart 3: The Cox proportional hazards model\nPart 4: Causal survival analysis\n\nApplying causal to censoring\nCausal inference with survival outcomes"
+    "objectID": "unit2-lect1.html#d-separation-1",
+    "href": "unit2-lect1.html#d-separation-1",
+    "title": "DAGs review",
+    "section": "d-separation",
+    "text": "d-separation\nAlgorithm for determining whether \\(X\\) is d-separated from \\(Y\\) conditional on (a set of nodes) \\(Z\\) along a path (i.e., the path is closed):\n\nStep 1: Initialize with node \\(X\\), the first node on the path. Go to step \\(k=2\\).\nStep k: Consider the k\\(^{th}\\) node on the path from \\(X\\) to \\(Y\\).\n\nIf it is a collider: is it or any of it’s effects in \\(Z\\)? If no then stop - the path is closed. If yes, then go to step \\(k+1\\).\nIf it is a fork or a chain: is it in \\(Z\\)? If yes then stop - the path is closed. If no, then go to step \\(k+1\\).\nIf it is \\(Y\\): stop - the path is open.\n\nHint: Think channels (paths) and gates (intermediate nodes). If all gates are open, water (association) can flow."
   },
   {
-    "objectID": "unit4-lect1.html#splines-review",
-    "href": "unit4-lect1.html#splines-review",
-    "title": "Introduction to survival analysis",
-    "section": "Splines Review",
-    "text": "Splines Review\n\nA popular and easy-to-implement method for estimating / predicting outcome means conditional on (some) continuous covariates\n\ngeneralizes regular polynomials to piece-wise polynomials with “smoothness” restrictions\n\nsplines are important in order to relax modelling assumptions\n\nwe need flexible models to possibly capture a complex relationship between continuous covariates and conditional means\nsegmenting allows relationships to change across range of predictor\nsmoothness assumptions allow reasonable transitions between segments\nmodel selection is still a challenge (number and placement of knots, degrees, smoothness)\n\nmost popular: natural cubic splines\nExample: using natural cubic splines to estimate the g-formula"
+    "objectID": "unit2-lect1.html#d-separation-2",
+    "href": "unit2-lect1.html#d-separation-2",
+    "title": "DAGs review",
+    "section": "d-separation",
+    "text": "d-separation\nAlgorithm for determining whether \\(X\\) is d-separated from \\(Y\\) conditional on (a set of nodes) \\(Z\\) (i.e., ALL paths are closed):\n\nStep 1: Enumerate all paths from \\(X\\) to \\(Y\\).\nStep 2: Evaluate whether each path is open or closed conditional on \\(Z\\).\n\nIf any path is open, then the \\(X\\) is NOT d-separated from \\(Y\\) given \\(Z\\).\nIf all paths are closed, \\(X\\) is d-separated from \\(Y\\) given \\(Z\\)."
   },
   {
-    "objectID": "unit4-lect1.html#introduction-to-survival-analysis",
-    "href": "unit4-lect1.html#introduction-to-survival-analysis",
-    "title": "Introduction to survival analysis",
-    "section": "Introduction to survival analysis",
-    "text": "Introduction to survival analysis\nGoals for today\n\nUnderstand what is survival analysis and why it is important\nIntroduce basic statistical objects in survival analysis (estimands first)\nIntroduce the basic structures of survival data"
+    "objectID": "unit2-lect1.html#causal-and-non-causal-conditional-associations",
+    "href": "unit2-lect1.html#causal-and-non-causal-conditional-associations",
+    "title": "DAGs review",
+    "section": "Causal and non-causal conditional associations",
+    "text": "Causal and non-causal conditional associations\nConsider exposure \\(A\\), outcome \\(Y\\), and covariates \\(L\\).\n\nCausal paths: Directed paths (only chains) between \\(A\\) and \\(Y\\)\nNon-causal paths: all other paths."
   },
   {
-    "objectID": "unit4-lect1.html#introduction-to-survival-analysis-1",
-    "href": "unit4-lect1.html#introduction-to-survival-analysis-1",
-    "title": "Introduction to survival analysis",
-    "section": "Introduction to survival analysis",
-    "text": "Introduction to survival analysis\nBasic survival random variables:\n\n\\(Y_t\\): indicator of event having occurred by some time \\(t\\)\n\\(\\{Y_t : t\\in[0,\\infty]\\}\\): event process\n\\(T\\): failure time, minimum time \\(t\\) such that \\(Y_t=1\\)"
+    "objectID": "unit2-lect1.html#causal-and-non-causal-conditional-associations-1",
+    "href": "unit2-lect1.html#causal-and-non-causal-conditional-associations-1",
+    "title": "DAGs review",
+    "section": "Causal and non-causal conditional associations",
+    "text": "Causal and non-causal conditional associations\nAlgorithm for determining whether the association between \\(A\\) and \\(Y\\) given \\(L\\) must be causal.\n\nStep 1: enumerate all paths between \\(A\\) and \\(Y\\)\nStep 2: evaluate whether each path is causal or non-causal\nStep 3: determine whether each non-causal path is closed conditional on \\(L\\)\nStep 4: if all non-causal paths are closed then any association between \\(A\\) and \\(Y\\) given \\(L\\) must be causal.\nHint: draw the DAG “under the sharp null” (no effects of \\(A\\) on \\(Y\\), i.e., remove all causal paths)."
   },
   {
-    "objectID": "unit4-lect1.html#introduction-to-survival-analysis-2",
-    "href": "unit4-lect1.html#introduction-to-survival-analysis-2",
-    "title": "Introduction to survival analysis",
-    "section": "Introduction to survival analysis",
-    "text": "Introduction to survival analysis\nWhat do we need to define a survival process / failure time?\n\nA definition of a “time 0” or “baseline”\nan event that can only occur once (possible by definition)\na population free of an event at “time 0”"
+    "objectID": "unit2-lect1.html#revisiting-examples",
+    "href": "unit2-lect1.html#revisiting-examples",
+    "title": "DAGs review",
+    "section": "Revisiting examples",
+    "text": "Revisiting examples\nDoes the absence of association between hormone replacement therapy (HRT) and endometrial cancer detection after adjusting for uterine bleeding reflect the absence of a causal effect of HRT on endometrial cancer?\n\nHRT causes uterine bleeding\nEndometrial cancer causes uterine bleeding\nWhy does controlling for uterine bleeding induce bias?"
   },
   {
-    "objectID": "unit4-lect1.html#introduction-to-survival-analysis-3",
-    "href": "unit4-lect1.html#introduction-to-survival-analysis-3",
-    "title": "Introduction to survival analysis",
-    "section": "Introduction to survival analysis",
-    "text": "Introduction to survival analysis\nExamples:\n\nTime to death from a chronic disease\nTime to progression of a disease\nTime to onset (or relapse) of a disease\nLength of stay in a hospital or a nursing home"
+    "objectID": "unit2-lect1.html#new-examples",
+    "href": "unit2-lect1.html#new-examples",
+    "title": "DAGs review",
+    "section": "New examples",
+    "text": "New examples\n\nSlippery lawns, rain and sprinklers\nCase control studies and innappropriate control selection (Estrogen, Hip fractures, MI)\nVolunteer bias (Smoking, CVD, selection, family hx, lifestyle, CVD awareness)"
   },
   {
-    "objectID": "unit4-lect1.html#introduction-to-survival-analysis-4",
-    "href": "unit4-lect1.html#introduction-to-survival-analysis-4",
-    "title": "Introduction to survival analysis",
-    "section": "Introduction to survival analysis",
-    "text": "Introduction to survival analysis\nObjects of survival analysis and simple relations (assuming \\(F(t)\\) is differentiable)\n\nCumulative incidence: \\(P(Y_t=1)\\)\nSurvival probability: \\(P(Y_t=0)\\)\n\n\\(P(Y_t=0)= 1 - P(Y_t=1)\\)\n\nSurvival function: \\(S(t) := P(T&gt;t)\\)\n\n\\(S(t)= P(Y_t=0)\\)\n\nCumulative distribution function: \\(F(t) := P(T\\leq t)\\)\n\n\\(F(t) = 1-S(t) = P(Y_t=1)\\)"
+    "objectID": "unit2-lect1.html#new-example",
+    "href": "unit2-lect1.html#new-example",
+    "title": "DAGs review",
+    "section": "New example",
+    "text": "New example\nDoes the association between SSRI use and lung cancer after adjusting for coronary artery disease history reflect a causal effect of SSRI on lung cancer?\n\nDepression causes SSRI use and coronary artery disease\nSmoking causes coronary artery disease and lung cancer\nWhy does controlling for coronary artery disease induce bias?"
   },
   {
-    "objectID": "unit4-lect1.html#introduction-to-survival-analysis-5",
-    "href": "unit4-lect1.html#introduction-to-survival-analysis-5",
-    "title": "Introduction to survival analysis",
-    "section": "Introduction to survival analysis",
-    "text": "Introduction to survival analysis\n\nDensity function: \\(f(t):= \\lim\\limits_{\\Delta t \\to 0}\\frac{1}{\\Delta t}P(t\\leq T &lt;t+\\Delta t)\\)\n\n\\(f(t) = \\frac{d}{dt}F(t)\\)\n\nHazard function: \\(\\lambda(t) := \\lim\\limits_{\\Delta t \\to 0}\\frac{1}{\\Delta t}P(t\\leq T &lt;t+\\Delta t \\mid T\\geq t)\\)\n\n\\(\\lambda(t) = \\frac{f(t)}{S(t)} = -\\frac{d}{dt}log[S(t)]\\)\n\nCumulative hazard function: \\(\\Lambda(t) := \\int_0^t \\lambda(u)du\\)\n\n\\(\\Lambda(t) = -log[S(t)]\\)\n\\(S(t) = exp[-\\Lambda(t)]\\)"
-  },
-  {
-    "objectID": "unit4-lect1.html#why-all-of-the-different-exotic-objects-in-survival-analyses",
-    "href": "unit4-lect1.html#why-all-of-the-different-exotic-objects-in-survival-analyses",
-    "title": "Introduction to survival analysis",
-    "section": "Why all of the different (exotic) objects in survival analyses?",
-    "text": "Why all of the different (exotic) objects in survival analyses?\n\nDifferent objects and their relations motivate different estimators of the same object, e.g., survival\n\nestimating the hazards: Kaplan-Meier estimator\nestimating the cumulative hazards: Nelson–Aalen estimator\n\nDifferent objects are of interest in their own right\n\nhazard ratios: the Cox model"
+    "objectID": "unit2-lect1.html#using-dags-to-infer-causation",
+    "href": "unit2-lect1.html#using-dags-to-infer-causation",
+    "title": "DAGs review",
+    "section": "Using DAGs to infer causation",
+    "text": "Using DAGs to infer causation\nThe backdoor theorem:\n\nConsider a DAG representing an NPSEM-IE.\nDivide the nodes in the DAG into treatment \\(A\\), outcome \\(Y\\), covariates \\(L\\) and the remaining variables (possibly unmeasured).\nSuppose there are no paths from \\(A\\) into \\(L\\).\nSuppose \\(L\\) blocks all backdoor paths from \\(A\\) to \\(Y\\).\nSuppose positivity holds.\nThen, \\[\\begin{align*}\nP ( Y^a = y, L = l) = P (Y = y \\mid A=a, L=l) P(L = l)   \n\\end{align*}\\]"
   }
 ]
